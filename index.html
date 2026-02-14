@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>untuk Kak Aurel — spesial</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #b8e1fc 0%, #d4f0ff 100%);
+            /* biru langit yang lembut */
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .kartu-utama {
+            max-width: 650px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 42px;
+            border: 2px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 0 25px 40px -10px rgba(0, 120, 200, 0.4),
+                        0 0 0 2px rgba(255, 255, 255, 0.6) inset;
+            padding: 30px 25px 40px 25px;
+            transition: all 0.2s ease;
+        }
+
+        /* kotak putih di dalam (opsional) biar makin jelas */
+        .kotak-pesan {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 32px;
+            padding: 2rem 1.8rem;
+            box-shadow: 0 6px 0 #9fc9e7, 0 15px 25px -8px #3a7ca5;
+            border: 2px solid white;
+            text-align: center;
+        }
+
+        .teks-valentine {
+            font-size: 2.2rem;
+            font-weight: 700;
+            line-height: 1.3;
+            color: #05445e;
+            text-shadow: 2px 2px 0 white, 4px 4px 0 rgba(167, 215, 255, 0.7);
+            margin-bottom: 0.5rem;
+            word-break: break-word;
+        }
+
+        .teks-valentine span {
+            display: inline-block;
+            background: #fef9d7;
+            padding: 0.1rem 1rem;
+            border-radius: 60px;
+            font-size: 2rem;
+            box-shadow: 0 4px 0 #f4c542;
+            transform: rotate(-1deg);
+            margin-top: 10px;
+        }
+
+        .nama-cantik {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #013a63, #2a6f97);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 2px;
+            margin: 15px 0 10px;
+        }
+
+        /* area tombol */
+        .bunder-tombol {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 25px;
+            margin: 35px 0 15px;
+        }
+
+        .tombol {
+            min-width: 140px;
+            padding: 16px 32px;
+            border: none;
+            border-radius: 60px;
+            font-size: 1.7rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            background-color: white;
+            box-shadow: 0 7px 0 #b0c9da, 0 12px 18px -6px #2b6c9e;
+            cursor: pointer;
+            transition: 0.08s linear;
+            border: 2px solid #ffffff;
+            color: #024d72;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+        }
+
+        .tombol:active {
+            transform: translateY(5px);
+            box-shadow: 0 2px 0 #9bb7cf, 0 8px 12px -4px #1f4e73;
+        }
+
+        /* tombol lanjut spesial */
+        .tombol-lanjut {
+            background: #fee4b1;
+            color: #2d4f6e;
+            box-shadow: 0 7px 0 #dba96e, 0 12px 18px -6px #b45f2a;
+        }
+
+        /* tombol engga */
+        .tombol-engga {
+            background: #ffe1dc;
+            color: #a13b2f;
+            box-shadow: 0 7px 0 #dea89e, 0 12px 18px -6px #a13b2f;
+        }
+
+        .caption-small {
+            color: #0369a1;
+            font-size: 1.2rem;
+            margin-top: 30px;
+            font-weight: 500;
+            background: rgba(255,255,240,0.7);
+            padding: 10px 18px;
+            border-radius: 50px;
+            display: inline-block;
+            backdrop-filter: blur(4px);
+            border: 1px solid white;
+        }
+
+        /* gaya tambahan */
+        .decor-awan {
+            font-size: 2.5rem;
+            opacity: 0.5;
+            user-select: none;
+            display: flex;
+            justify-content: space-between;
+            margin-top: -10px;
+            margin-bottom: 5px;
+        }
+
+        /* untuk validasi kecil agar tombol engga "memaksa" kembali ke lanjut */
+        .tombol-engga:focus {
+            outline: 3px solid #ffb5a0;
+        }
+
+        /* hidden class ngga dipakai, kita pakai javascript */
+    </style>
+</head>
+<body>
+    <div class="kartu-utama">
+        <!-- hiasan awan-awan kecil -->
+        <div class="decor-awan">
+            <span>☁️</span>
+            <span>☁️</span>
+            <span>☁️</span>
+        </div>
+
+        <!-- kotak putih tempat tulisan utama -->
+        <div class="kotak-pesan">
+            <div class="teks-valentine">
+                Happy Valentine Day <br> 
+                <span> Kak Aurel.... </span>
+            </div>
+            
+
+            <!-- tombol interaktif -->
+            <div class="bunder-tombol">
+                <!-- tombol LANJUT (positif) mengarah ke halaman kedua.html -->
+                <button class="tombol tombol-lanjut" id="tombolLanjut">Lanjut ➡️</button>
+                <!-- tombol ENGG▲ (menolak) tapi akan memunculkan notifikasi dan mengarahkan kembali ke tombol Lanjut -->
+                <button class="tombol tombol-engga" id="tombolEngga">Engga 🙅‍♂️</button>
+            </div>
+
+            <!-- area pesan kecil yang muncul kalau 'Engga' ditekan -->
+            <div id="pesanWarning" class="caption-small" style="display: none; transition: 0.2s;">
+                💬 yaa.. jangan engga dong, tekan <strong style="background:#ffdd9e; padding:2px 12px; border-radius:30px;">Lanjut</strong> 🤍
+            </div>
+
+            <!-- petunjuk tambahan (tapi nanti muncul kalau pencet engga) -->
+            <div id="petunjukLanjut" class="caption-small" style="display: none; margin-top: 15px; background: #fffde7;">
+                ⭐ tombol <strong style="background:#bae2ff; padding:3px 15px; border-radius:40px;">Lanjut</strong> sudah menunggu ☁️
+            </div>
+        </div>
+
+        <!-- embel-embel biru langit -->
+        <div style="text-align: right; margin-top: 18px; color: #015d94; font-weight: 400; text-shadow: 0 1px 2px white;">
+            ☁️ dari seseorang yang ⋆｡°✩
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ambil elemen tombol
+            const lanjutBtn = document.getElementById('tombolLanjut');
+            const enggaBtn = document.getElementById('tombolEngga');
+            const warningDiv = document.getElementById('pesanWarning');
+            const petunjukDiv = document.getElementById('petunjukLanjut');
+
+            // fungsi untuk menampilkan himbauan (menyuruh tekan tombol LANJUT)
+            function tunjukinPeringatan() {
+                // tampilkan dua pesan bawah
+                warningDiv.style.display = 'inline-block';
+                petunjukDiv.style.display = 'inline-block';
+
+                // kita juga bisa bikin efek highlight ke tombol lanjut (opsional)
+                lanjutBtn.style.transform = 'scale(1.03)';
+                lanjutBtn.style.transition = '0.2s';
+                lanjutBtn.style.boxShadow = '0 0 0 4px #ffdb8a, 0 7px 0 #dba96e, 0 12px 18px -6px #b45f2a';
+
+                // tambahkan efek getar kecil pada tombol engga (biar lucu)
+                enggaBtn.style.transform = 'rotate(0.5deg) scale(0.98)';
+                setTimeout(() => {
+                    enggaBtn.style.transform = 'none';
+                }, 200);
+
+                // tambahkan pula efek fade ke tombol lanjut
+                setTimeout(() => {
+                    lanjutBtn.style.transform = 'none';
+                }, 300);
+            }
+
+            // TOMBOL LANJUT: pindah ke halaman kedua.html (sesuai permintaan)
+            lanjutBtn.addEventListener('click', function(e) {
+                e.preventDefault();   // sebenarnya tidak perlu karena bukan link, tapi pencegahan
+                // redirect ke halaman kedua.html (sesuai deskripsi: "next ke halaman kedua.html aku udh ada codingannya")
+                window.location.href = 'kedua.html'; 
+            });
+
+            // TOMBOL ENGGA : saat ditekan, dia langsung menyuruh pencet tombol LANJUT alias gaboleh milih engga
+            enggaBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                // 1. munculkan peringatan / instruksi
+                tunjukinPeringatan();
+
+                // 2. Opsional: buat tombol engga seperti "nggak bisa dipilih" (tapi tetap responsive)
+                enggaBtn.disabled = true;   // nonaktifkan sementara agar gabisa pencet lagi?
+                // tapi sesuai permintaan "kalau engga nya di tekan dia bakal nyuruh tekan tombol lanjut"
+                // dan kita tidak boleh membiarkan dia lanjut ke mana-mana.
+                // tapi jika ingin tombol engga tetap terlihat tapi hanya 'mengarahkan' ke lanjut, kita bisa lakukan.
+                // lebih baik jangan di-disable permanen, agar user tetap bisa 'iseng' tapi selalu diarahkan.
+                // kita beri efek disabled hanya 1 detik supaya tidak spam tapi tetap ramah.
+                enggaBtn.style.opacity = '0.9';
+                enggaBtn.style.cursor = 'default';
+
+                // tambahkan pesan khusus di samping tombol (opsional) lewat div
+                // kita juga tambahkan anchor ke tombol lanjut
+
+                // 3. ganti teks tombol engga sementara jadi 'tekan lanjut!'
+                const teksAsli = enggaBtn.innerText;
+                enggaBtn.innerText = '👉 LANJUT! 👈';
+                enggaBtn.style.background = '#FFD966';
+                enggaBtn.style.color = '#1f4e79';
+
+                // 4. setelah beberapa saat, kembalikan tapi tetap kasih tahu bahwa satu-satunya jalan adalah lanjut
+                setTimeout(() => {
+                    enggaBtn.innerText = teksAsli;
+                    enggaBtn.style.background = '#ffe1dc';
+                    enggaBtn.style.color = '#a13b2f';
+                    enggaBtn.style.opacity = '1';
+                    enggaBtn.disabled = false;
+                }, 1400);
+
+                // 5. tambahkan highlight berkedip di tombol lanjut
+                lanjutBtn.style.animation = 'none';
+                lanjutBtn.offsetHeight; // trigger reflow
+                lanjutBtn.style.animation = 'glow 1s ease 2';
+                // tambahkan style keyframes via js kalau belum ada
+                if (!document.querySelector('#glowAnim')) {
+                    const styleSheet = document.createElement('style');
+                    styleSheet.id = 'glowAnim';
+                    styleSheet.innerHTML = `
+                        @keyframes glow {
+                            0% { box-shadow: 0 7px 0 #dba96e, 0 12px 18px -6px #b45f2a; }
+                            50% { box-shadow: 0 0 20px 8px #ffe484, 0 7px 0 #dba96e, 0 12px 18px -6px #b45f2a; }
+                            100% { box-shadow: 0 7px 0 #dba96e, 0 12px 18px -6px #b45f2a; }
+                        }
+                    `;
+                    document.head.appendChild(styleSheet);
+                }
+            });
+
+            // tambahan: saat halaman dimuat, sembunyikan dulu pesan-pesan (kecuali nanti dipicu)
+            warningDiv.style.display = 'none';
+            petunjukDiv.style.display = 'none';
+
+            // bonus: saat user mengarahkan kursor ke tombol engga, muncul little hint (tanpa javascript sebenarnya)
+            // kita bisa tambahkan tooltip sederhana
+            enggaBtn.title = 'maaf, satu-satunya tombol adalah LANJUT 💕';
+
+            // supaya lebih friendly, kita bisa reset tampilan jika user menekan lanjut setelah sebelumnya pencet engga.
+            // tapi tidak wajib. ketika lanjut ditekan, page pindah, jadi reset alami.
+        })();
+    </script>
+
+    <!-- catatan: halaman kedua.html seharusnya berada di folder yang sama. 
+         Jika ingin simulasi, bisa buat file kedua.html sederhana -->
+</body>
+</html>

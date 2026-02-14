@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>heart · particle</title>
+    <style>
+        body { 
+            padding: 0; 
+            margin: 0; 
+            overflow: hidden;
+            background: black;
+        }
+        canvas { 
+            display: block; 
+            background: transparent; 
+        }
+        /* tombol kecil untuk trigger audio (karena autoplay diblokir banyak browser) */
+        .music-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,200,200,0.5);
+            color: #fff;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            padding: 8px 16px;
+            border-radius: 40px;
+            cursor: pointer;
+            z-index: 100;
+            letter-spacing: 1px;
+            transition: 0.2s;
+            box-shadow: 0 0 15px rgba(255,80,120,0.3);
+        }
+        .music-control:hover {
+            background: rgba(220,60,100,0.5);
+            border-color: #ffa0b0;
+            box-shadow: 0 0 25px #ff5f8f;
+        }
+        .music-control.playing::after {
+            content: " ♪";
+            font-size: 16px;
+            margin-left: 6px;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="alx"></canvas>
+    
+    <!-- tombol untuk memulai musik (karena autoplay rentan diblok) -->
+    <div class="music-control" id="audioTrigger">♫ mulai musik</div>
+
+    <!-- elemen audio tersembunyi – isi src dengan file kamu nanti -->
+    <audio id="bgMusic" loop preload="auto" style="display: none;">
+        <!-- kamu bisa ganti src dengan file mp3 / ogg -->
+        <source src="barasuara.mp3" type="audio/mpeg">
+        <!-- fallback: browser tidak support -->
+    </audio>
+
+    <script>
+        (function() {
+            // === INISIALISASI CANVAS ===
+            const c = document.getElementById('alx');
+            const b = document.body;
+            const a = c.getContext('2d');
+
+            // === GLOBAL VARIABEL (dari script.js) ===
+            let e = [];           // partikel chains
+            let h = [];           // heart path points (tiga lapis)
+            let WIDTH = c.width = innerWidth;
+            let HEIGHT = c.height = innerHeight;
+            const v = 32 + 16 + 8;   // 56 chain length / jumlah partikel per chain
+            const R = Math.random;
+            const C = Math.cos;
+            const Y = 6.3;            // 2*PI
+
+            // === FUNGSI RESIZE ===
+            window.addEventListener('resize', function() {
+                WIDTH = c.width = innerWidth;
+                HEIGHT = c.height = innerHeight;
+                // regenerasi heart points berdasarkan ukuran baru
+                regenerateHeartPoints();
+                // chains juga perlu dipindah? biarlah relatif, mereka akan mengikuti heart lagi.
+                // agar tidak kacau, lebih baik re-init chains sederhana.
+                // tapi kita hanya pindahkan posisi awal chains mendekati jantung baru.
+                for (let i = 0; i < v; i++) {
+                    if (e[i] && e[i][0]) {
+                        // acak ulang titik referensi chain
+                        let chain = e[i];
+                        let head = chain[0];
+                        head.q = ~~(R() * h.length); // point index baru
+                        // posisi awal disekitar titik jantung itu
+                        let target = h[head.q];
+                        head.x = target[0] + (R() * 40 - 20);
+                        head.y = target[1] + (R() * 30 - 15);
+                        // reset kecepatan
+                        head.X = 0; head.Y = 0;
+                        // anak2 nya ikut di belakang
+                        for (let k = 1; k < v; k++) {
+                            let child = chain[k];
+                            child.x = head.x - (k * 3 * R()); // dummy
+                            child.y = head.y - (k * 2);
+                            child.X = 0; child.Y = 0;
+                        }
+                    }
+                }
+            });
+
+            // === MEMBANGUN TITIK JANTUNG (H) DENGAN SKALA RESPONSIF ===
+            function regenerateHeartPoints() {
+                h = [];  // kosongkan
+                const cx = WIDTH / 2;
+                const cy = HEIGHT / 2;
+                // faktor skala relatif terhadap lebar (agar tetap proporsional)
+                const scaleBase = Math.min(WIDTH, HEIGHT) / 600; 
+                // tiga lapis ukuran (scale factor manual)
+                const sizes = [
+                    { scale: 210, yFactor: 13 },   // lapis luar (step 0.2)
+                    { scale: 150, yFactor: 9 },     // lapis medium (step 0.4)
+                    { scale: 90, yFactor: 5 }        // lapis dalam (step 0.8)
+                ];
+                // step dan ukuran pertama
+                for (let step = 0.2; step <= 0.8; step *= 2) { // 0.2, 0.4, 0.8
+                    let sizeIndex = (step === 0.2) ? 0 : (step === 0.4) ? 1 : 2;
+                    let s = sizes[sizeIndex];
+                    for (let i = 0; i < Y; i += step) {
+                        // persamaan parametric jantung: x = 16 sin^3 t, y = 13cost - 5cos2t - 2cos3t - cos4t (versi standar)
+                        // tapi di kode asli: x = 210 * sin^3(i), y = 13 * -(15cos(i) - 5cos(2i) - 2cos(3i) - cos(4i))
+                        // itu sebenarnya skala dari persamaan "15 cos" mungkin formula lain, kita pertahankan.
+                        let xVal = s.scale * Math.pow(Math.sin(i), 3);
+                        let yVal = s.yFactor * (15 * C(i) - 5 * C(2*i) - 2 * C(3*i) - C(4*i));
+                        // di kode asli ada tanda minus di depan kurung:  -(15*C(i) - ...) jadi y jadi kebalik
+                        // tapi karena sumbu Y kebawah, tanda minus membuat jantung tegak. pertahankan.
+                        yVal = -yVal; 
+                        h.push([ cx + xVal, cy + yVal ]);
+                    }
+                }
+                // total titik h sekarang (sekitar 16 + 8 + 4 = 28 titik)
+            }
+
+            // generate awal
+            regenerateHeartPoints();
+
+            // === MEMBANGUN CHAINS (e) ===
+            // kode asli: for i=0;i<v; i++ buat chain. tiap chain punya v partikel.
+            for (let i = 0; i < v;) {
+                let x = R() * WIDTH;
+                let y = R() * HEIGHT;
+                let H = 80 * (i / v) + Math.random() * 100;  // hue
+                let S = 40 * R() + 60;   // saturation
+                let B = 60 * R() + 20;    // lightness (brightness)
+                let f = [];  // chain
+                for (let k = 0; k < v;) {
+                    f[k++] = {
+                        x: x,
+                        y: y,
+                        X: 0,
+                        Y: 0,
+                        R: 1 - k / v + 1,   // radius mengecil
+                        S: R() + 1,          // speed factor?
+                        q: ~~(R() * h.length),  // index titik jantung yang dituju
+                        D: 2 * (i % 2) - 1,    // arah (1 atau -1)
+                        F: 0.2 * R() + 0.7,     // friction
+                        f: "hsla(" + ~~H + "," + ~~S + "%," + ~~B + "%,.1)"   // warna
+                    };
+                }
+                e[i++] = f;
+            }
+
+            // === FUNGSI GAMBAR SATU PARTIKEL ===
+            function path(d) {
+                a.fillStyle = d.f;
+                a.beginPath();
+                a.arc(d.x, d.y, d.R, 0, Y, 1);
+                a.closePath();
+                a.fill();
+            }
+
+            // === ANIMASI LOOP ===
+            let interval = setInterval(function () {
+                // background fading
+                a.fillStyle = "rgba(0,0,0,.2)";
+                a.fillRect(0, 0, WIDTH, HEIGHT);
+
+                // loop setiap chain
+                for (let i = v; i--;) {
+                    let chain = e[i];
+                    let head = chain[0];                 // partikel terdepan
+                    let target = h[head.q];               // titik jantung yang dituju
+
+                    // vektor menuju target
+                    let Dx = head.x - target[0];
+                    let Dy = head.y - target[1];
+                    let G = Math.sqrt(Dx * Dx + Dy * Dy);
+
+                    // logika ganti target (persis dari kode asli)
+                    if (10 > G) {
+                        if (0.95 < R()) {
+                            head.q = ~~ (R() * h.length);   // lompat random
+                        } else {
+                            if (0.99 < R()) {
+                                head.D *= -1;                // balik arah
+                            }
+                            head.q += head.D;
+                            head.q %= h.length;
+                            if (0 > head.q) head.q += h.length;
+                        }
+                    }
+
+                    // percepatan menuju target
+                    head.X += -Dx / G * head.S;
+                    head.Y += -Dy / G * head.S;
+                    head.x += head.X;
+                    head.y += head.Y;
+                    path(head);
+                    head.X *= head.F;
+                    head.Y *= head.F;
+
+                    // untuk partikel kedua dan seterusnya: mengikuti yang di depan
+                    for (let k = 0; k < v - 1;) {
+                        let current = chain[k];
+                        let next = chain[++k];
+                        // geser posisi next mendekati current (efek tali)
+                        next.x -= 0.7 * (next.x - current.x);
+                        next.y -= 0.7 * (next.y - current.y);
+                        path(next);
+                    }
+                }
+            }, 25); // ~40 fps
+
+            // === MUSIK OTOMATIS (dengan fallback klik) ===
+            const audio = document.getElementById('bgMusic');
+            const triggerBtn = document.getElementById('audioTrigger');
+
+            // SETELAH KAMU ISI SRC, AUDIO BISA DIPUTAR
+            // Contoh: audio.src = "lagu.mp3";  (kamu bisa uncomment baris di bawah dan ganti path)
+            // audio.src = "music/love.mp3";  // <-- ganti dengan file musik kamu
+
+            // Karena autoplay diblokir, kita minta interaksi pengguna.
+            // Tapi kita coba autoplay dengan "bantuan" (setelah interaksi pertama di window)
+            function playMusic() {
+                if (audio.paused) {
+                    audio.play().catch(e => {
+                        console.log('autoplay gagal, perlu klik');
+                        // fallback: trigger btn jadi terang
+                        triggerBtn.style.display = 'block';
+                    });
+                }
+                triggerBtn.classList.add('playing');
+                triggerBtn.innerText = '♪ musik aktif';
+            }
+
+            // coba autoplay segera (biasanya gagal)
+            audio.load(); // preload
+            let playPromise = audio.play();
+            if (playPromise !== undefined) {
+                playPromise.then(_ => {
+                    // sukses autoplay (jarang)
+                    triggerBtn.style.display = 'none'; // sembunyiin tombol
+                }).catch(_ => {
+                    // butuh interaksi, tampilkan tombol
+                    triggerBtn.style.display = 'block';
+                });
+            }
+
+            // saat tombol diklik, putar dan sembunyikan/sesuaikan
+            triggerBtn.addEventListener('click', function() {
+                audio.play();
+                triggerBtn.classList.add('playing');
+                triggerBtn.innerText = '♪ musik aktif';
+                // biarkan dia muncul, tapi kasih tahu aktif
+                // optional sembunyi setelah beberapa detik?
+                // biar tidak mengganggu, kita sembunyi setelah 3 detik
+                setTimeout(() => {
+                    if (triggerBtn.style.display !== 'none') {
+                        triggerBtn.style.opacity = '0.4';
+                    }
+                }, 2000);
+            });
+
+            // optional: drag tombol agar tidak ganggu 
+            // biar saja simple
+
+            // === KAMU BISA SET SRC MUSIK DI SINI (ganti dengan file lagu kamu) ===
+            // Contoh: audio.src = "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"; 
+            // Tapi karena kita ingin offline, lebih baik local.
+            // Setelah file tersedia, uncomment baris di bawah dan ganti nama file:
+            // audio.src = "your-music-file.mp3"; 
+
+            // Supaya langsung bisa uji coba, saya beri contoh link musik bebas (opsional)
+            // audio.src = "https://actions.google.com/sounds/v1/alarms/digital_watch_alarm_long.ogg"; // tidak romantis
+            // audio.src = ""; // kosong untuk sementara. kamu isi nanti.
+
+            // Agar tombol tidak muncul jika sudah bisa autoplay, kita cek lagi nanti
+            window.addEventListener('load', function() {
+                // coba lagi setelah load, barangkali policy berbeda
+                if (audio.paused) {
+                    audio.play().catch(_ => {}); // tetap saja
+                }
+            });
+
+            // Selamat, 1 file HTML siap.
+        })();
+    </script>
+</body>
+</html>

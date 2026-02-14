@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surat Kecil - Halaman 2</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: #fff5f7;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            text-align: center;
+            max-width: 800px;
+            width: 100%;
+            background-color: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(214, 51, 132, 0.1);
+            position: relative;
+            margin-bottom: 30px;
+        }
+        
+        /* Musik player */
+        .music-player {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 15px;
+            border-radius: 50px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .music-icon {
+            font-size: 24px;
+            color: #d63384;
+        }
+        
+        .music-control {
+            background: #d63384;
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Surat kecil */
+        .letter {
+            background: linear-gradient(to bottom right, #fff, #ffe6f0);
+            border: 2px solid #ffcce0;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px auto;
+            max-width: 600px;
+            text-align: left;
+            position: relative;
+            box-shadow: 0 8px 20px rgba(255, 182, 193, 0.3);
+        }
+        
+        .letter::before {
+            content: "";
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 30px;
+            background: #ff6b9d;
+            border-radius: 50%;
+            opacity: 0.3;
+        }
+        
+        .letter-title {
+            text-align: center;
+            color: #d63384;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            font-family: 'Brush Script MT', cursive;
+        }
+        
+        .letter-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+        }
+        
+        .letter-signature {
+            text-align: right;
+            margin-top: 30px;
+            font-family: 'Brush Script MT', cursive;
+            font-size: 1.5rem;
+            color: #d63384;
+        }
+        
+        /* Instruksi */
+        .instruction {
+            margin: 30px 0;
+            color: #666;
+            font-size: 1.2rem;
+        }
+        
+        /* Kotak pilihan */
+        .boxes-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .box {
+            width: 220px;
+            height: 220px;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .box-1 {
+            background: linear-gradient(135deg, #ff6b9d, #ff8fab);
+            color: white;
+        }
+        
+        .box-2 {
+            background: linear-gradient(135deg, #4CAF50, #8BC34A);
+            color: white;
+        }
+        
+        .box-icon {
+            font-size: 70px;
+            margin-bottom: 15px;
+            transition: transform 0.3s ease;
+        }
+        
+        .box:hover .box-icon {
+            transform: scale(1.1);
+        }
+        
+        .box-text {
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .box-counter {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 3px 10px;
+            border-radius: 20px;
+            margin-top: 5px;
+        }
+        
+        /* Tombol lanjut */
+        .next-section {
+            margin-top: 40px;
+        }
+        
+        .next-btn {
+            background: linear-gradient(to right, #ff6b9d, #d63384);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(214, 51, 132, 0.3);
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .next-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(214, 51, 132, 0.4);
+        }
+        
+        .next-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .loading {
+            display: none;
+            margin-top: 20px;
+            font-size: 1rem;
+            color: #d63384;
+        }
+        
+        .loading-bar {
+            width: 200px;
+            height: 10px;
+            background: #f0f0f0;
+            border-radius: 5px;
+            margin: 10px auto;
+            overflow: hidden;
+        }
+        
+        .loading-progress {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(to right, #ff6b9d, #d63384);
+            border-radius: 5px;
+            transition: width 0.3s ease;
+        }
+        
+        /* Efek klik */
+        .click-effect {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        /* Responsif */
+        @media (max-width: 768px) {
+            .boxes-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .box {
+                width: 250px;
+                height: 220px;
+            }
+            
+            .music-player {
+                position: relative;
+                top: 0;
+                right: 0;
+                margin-bottom: 20px;
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .container {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Musik Player -->
+    <div class="music-player">
+        <div class="music-icon">🎵</div>
+        <button class="music-control" id="playBtn">▶️</button>
+        <audio id="bgMusic" loop>
+            <!-- Nanti kamu bisa ganti src dengan file musikmu -->
+            <source src="kedua.mp3" type="audio/mpeg">
+            Browser Anda tidak mendukung elemen audio.
+        </audio>
+    </div>
+    
+    <div class="container">
+        <h1 style="color: #d63384; margin-bottom: 20px;">💌 Surat Kecil </h1>
+        
+        <!-- Surat -->
+        <div class="letter">
+            <h2 class="letter-title">Untuk Kak Aurel...</h2>
+            <div class="letter-content">
+                <p>Happy Valentine...</p>
+                <p style="margin-top: 15px;">Semoga hidupmu se-manis coklat</p>
+                <p style="margin-top: 15px;">Ubur Ubur Ikan lele</p>
+                <p style="margin-top: 15px;">Jangan Lupa kasih aku coklat le</p>
+            </div>
+            <div class="letter-signature">Dengan Tanganku,<br>Rani</div>
+        </div>
+        
+        <!-- Instruksi -->
+        <div class="instruction">
+            <p> Klik kotak sebanyak-banyaknya! Setiap klik akan mengeluarkan love atau bunga! </p>
+            <p style="font-size: 1rem; color: #888; margin-top: 10px;">Klik kedua kotak minimal 1x untuk bisa lanjut</p>
+        </div>
+        
+        <!-- Kotak pilihan -->
+        <div class="boxes-container">
+            <div class="box box-1" id="box1">
+                <div class="box-icon">❤️</div>
+                <div class="box-text">Kotak Cinta</div>
+                <div class="box-counter" id="counter1">Klik: 0</div>
+            </div>
+            
+            <div class="box box-2" id="box2">
+                <div class="box-icon">🌹</div>
+                <div class="box-text">Kotak Bunga</div>
+                <div class="box-counter" id="counter2">Klik: 0</div>
+            </div>
+        </div>
+        
+        <!-- Tombol lanjut -->
+        <div class="next-section">
+            <button class="next-btn" id="nextBtn" disabled>Lanjut ke Halaman Berikutnya →</button>
+            <div class="loading" id="loading">
+                <div class="loading-bar">
+                    <div class="loading-progress" id="loadingProgress"></div>
+                </div>
+                <p>Menyiapkan kejutan spesial...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Elemen DOM
+        const box1 = document.getElementById('box1');
+        const box2 = document.getElementById('box2');
+        const counter1 = document.getElementById('counter1');
+        const counter2 = document.getElementById('counter2');
+        const nextBtn = document.getElementById('nextBtn');
+        const loadingElement = document.getElementById('loading');
+        const loadingProgress = document.getElementById('loadingProgress');
+        const playBtn = document.getElementById('playBtn');
+        const bgMusic = document.getElementById('bgMusic');
+        
+        // Status untuk melacak klik
+        let box1ClickCount = 0;
+        let box2ClickCount = 0;
+        let box1Clicked = false;
+        let box2Clicked = false;
+        
+        // Variabel untuk efek visual
+        let box1Scale = 1;
+        let box2Scale = 1;
+        
+        // Array emoji untuk variasi
+        const loveEmojis = ['❤️', '💖', '💕', '💗', '💓', '💘', '💝', '💞'];
+        const flowerEmojis = ['🌹', '🌺', '🌸', '🌼', '🌷', '💐', '🥀', '🌻'];
+        
+        // Fungsi untuk membuat efek hati
+        function createHearts(count, emoji = '❤️') {
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = emoji;
+                    heart.style.position = 'fixed';
+                    heart.style.fontSize = Math.random() * 30 + 20 + 'px';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.top = '100vh';
+                    heart.style.zIndex = '9999';
+                    heart.style.opacity = '0.9';
+                    heart.style.pointerEvents = 'none';
+                    heart.style.zIndex = '1001';
+                    heart.style.filter = `hue-rotate(${Math.random() * 60}deg)`;
+                    
+                    document.body.appendChild(heart);
+                    
+                    // Animasi hati naik dengan gerakan berbeda
+                    const moveX = Math.random() * 200 - 100; // Gerakan horizontal acak
+                    const animation = heart.animate([
+                        { 
+                            transform: 'translateY(0) rotate(0deg) scale(1)', 
+                            opacity: 0.9 
+                        },
+                        { 
+                            transform: `translateY(-${Math.random() * 500 + 200}px) 
+                                       translateX(${moveX}px)
+                                       rotate(${Math.random() * 720}deg) 
+                                       scale(${Math.random() * 0.5 + 0.5})`, 
+                            opacity: 0 
+                        }
+                    ], {
+                        duration: Math.random() * 3000 + 2000,
+                        easing: 'cubic-bezier(0.215, 0.610, 0.355, 1)'
+                    });
+                    
+                    // Hapus elemen setelah animasi selesai
+                    animation.onfinish = () => {
+                        heart.remove();
+                    };
+                }, i * 50); // Delay lebih pendek untuk efek lebih cepat
+            }
+        }
+        
+        // Fungsi untuk membuat efek bunga
+        function createFlowers(count, emoji = '🌹') {
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    const flower = document.createElement('div');
+                    flower.innerHTML = emoji;
+                    flower.style.position = 'fixed';
+                    flower.style.fontSize = Math.random() * 40 + 25 + 'px';
+                    flower.style.left = Math.random() * 100 + 'vw';
+                    flower.style.top = '100vh';
+                    flower.style.zIndex = '9999';
+                    flower.style.opacity = '0.9';
+                    flower.style.pointerEvents = 'none';
+                    flower.style.zIndex = '1001';
+                    flower.style.filter = `hue-rotate(${Math.random() * 40}deg)`;
+                    
+                    document.body.appendChild(flower);
+                    
+                    // Animasi bunga naik dengan efek melayang
+                    const moveX = Math.random() * 150 - 75;
+                    const animation = flower.animate([
+                        { 
+                            transform: 'translateY(0) rotate(0deg) scale(1)', 
+                            opacity: 0.9 
+                        },
+                        { 
+                            transform: `translateY(-${Math.random() * 400 + 150}px) 
+                                       translateX(${moveX}px)
+                                       rotate(${Math.random() * 360}deg) 
+                                       scale(${Math.random() * 0.7 + 0.5})`, 
+                            opacity: 0 
+                        }
+                    ], {
+                        duration: Math.random() * 2500 + 1500,
+                        easing: 'cubic-bezier(0.215, 0.610, 0.355, 1)'
+                    });
+                    
+                    // Hapus elemen setelah animasi selesai
+                    animation.onfinish = () => {
+                        flower.remove();
+                    };
+                }, i * 60);
+            }
+        }
+        
+        // Fungsi untuk efek klik pada kotak
+        function createClickEffect(x, y, color) {
+            const effect = document.createElement('div');
+            effect.style.position = 'absolute';
+            effect.style.left = x + 'px';
+            effect.style.top = y + 'px';
+            effect.style.width = '0px';
+            effect.style.height = '0px';
+            effect.style.borderRadius = '50%';
+            effect.style.backgroundColor = color;
+            effect.style.opacity = '0.7';
+            effect.style.pointerEvents = 'none';
+            effect.style.zIndex = '2';
+            effect.style.transform = 'translate(-50%, -50%)';
+            
+            box1.appendChild(effect);
+            
+            // Animasi efek klik
+            const animation = effect.animate([
+                { width: '0px', height: '0px', opacity: 0.7 },
+                { width: '100px', height: '100px', opacity: 0 }
+            ], {
+                duration: 500,
+                easing: 'ease-out'
+            });
+            
+            // Hapus efek setelah animasi selesai
+            animation.onfinish = () => {
+                effect.remove();
+            };
+        }
+        
+        // Event listener untuk kotak 1 (love)
+        box1.addEventListener('click', function(e) {
+            // Hitung posisi klik relatif terhadap kotak
+            const rect = this.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            // Tambah counter
+            box1ClickCount++;
+            box1Clicked = true;
+            
+            // Update counter display
+            counter1.textContent = `Klik: ${box1ClickCount}`;
+            
+            // Efek visual klik
+            createClickEffect(x, y, 'rgba(255, 255, 255, 0.8)');
+            
+            // Efek tekan
+            this.style.transform = `translateY(-10px) scale(0.95)`;
+            
+            // Pilih emoji love acak
+            const randomLoveEmoji = loveEmojis[Math.floor(Math.random() * loveEmojis.length)];
+            
+            // Update ikon dengan efek
+            const icon = this.querySelector('.box-icon');
+            icon.textContent = randomLoveEmoji;
+            icon.style.transform = 'scale(1.3)';
+            setTimeout(() => {
+                icon.style.transform = 'scale(1.1)';
+            }, 150);
+            
+            // Buat efek hati berdasarkan jumlah klik (lebih banyak klik = lebih banyak hati)
+            const heartCount = Math.min(5 + Math.floor(box1ClickCount / 3), 20); // Maksimal 20 hati
+            createHearts(heartCount, randomLoveEmoji);
+            
+            // Cek apakah kedua kotak sudah diklik minimal 1x
+            checkBothClicked();
+            
+            // Reset animasi setelah beberapa saat
+            setTimeout(() => {
+                this.style.transform = 'translateY(-10px)';
+            }, 150);
+            
+            // Tambah efek suara (opsional)
+            playClickSound();
+        });
+        
+        // Event listener untuk kotak 2 (bunga)
+        box2.addEventListener('click', function(e) {
+            // Hitung posisi klik relatif terhadap kotak
+            const rect = this.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            // Tambah counter
+            box2ClickCount++;
+            box2Clicked = true;
+            
+            // Update counter display
+            counter2.textContent = `Klik: ${box2ClickCount}`;
+            
+            // Efek visual klik
+            createClickEffect(x, y, 'rgba(255, 255, 255, 0.8)');
+            
+            // Efek tekan
+            this.style.transform = `translateY(-10px) scale(0.95)`;
+            
+            // Pilih emoji bunga acak
+            const randomFlowerEmoji = flowerEmojis[Math.floor(Math.random() * flowerEmojis.length)];
+            
+            // Update ikon dengan efek
+            const icon = this.querySelector('.box-icon');
+            icon.textContent = randomFlowerEmoji;
+            icon.style.transform = 'scale(1.3)';
+            setTimeout(() => {
+                icon.style.transform = 'scale(1.1)';
+            }, 150);
+            
+            // Buat efek bunga berdasarkan jumlah klik
+            const flowerCount = Math.min(4 + Math.floor(box2ClickCount / 2), 15); // Maksimal 15 bunga
+            createFlowers(flowerCount, randomFlowerEmoji);
+            
+            // Cek apakah kedua kotak sudah diklik minimal 1x
+            checkBothClicked();
+            
+            // Reset animasi setelah beberapa saat
+            setTimeout(() => {
+                this.style.transform = 'translateY(-10px)';
+            }, 150);
+            
+            // Tambah efek suara (opsional)
+            playClickSound();
+        });
+        
+        // Fungsi untuk mengecek apakah kedua kotak sudah diklik minimal 1x
+        function checkBothClicked() {
+            if (box1Clicked && box2Clicked) {
+                // Aktifkan tombol lanjut
+                nextBtn.disabled = false;
+                nextBtn.innerHTML = `Lanjut ke Halaman Berikutnya →`;
+                
+                // Update instruksi
+                const instruction = document.querySelector('.instruction');
+                instruction.innerHTML = `
+                    <p>🎉 Hebat! Kamu sudah mengklik ${box1ClickCount} love dan ${box2ClickCount} bunga!</p>
+                    <p style="font-size: 1rem; color: #d63384; margin-top: 10px;">Sekarang kamu bisa lanjut ke halaman berikutnya!</p>
+                `;
+            }
+        }
+        
+        // Efek hover
+        box1.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-10px)';
+        });
+        
+        box1.addEventListener('mouseleave', function() {
+            if (!this.style.transform.includes('scale(0.95)')) {
+                this.style.transform = 'translateY(0)';
+            }
+        });
+        
+        box2.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-10px)';
+        });
+        
+        box2.addEventListener('mouseleave', function() {
+            if (!this.style.transform.includes('scale(0.95)')) {
+                this.style.transform = 'translateY(0)';
+            }
+        });
+        
+        // Event listener untuk tombol lanjut
+        nextBtn.addEventListener('click', function() {
+            if (!this.disabled) {
+                // Tampilkan loading
+                loadingElement.style.display = 'block';
+                this.style.display = 'none';
+                
+                // Animasikan loading bar
+                let progress = 0;
+                const interval = setInterval(() => {
+                    progress += 2;
+                    loadingProgress.style.width = progress + '%';
+                    
+                    if (progress >= 100) {
+                        clearInterval(interval);
+                        // Alihkan ke halaman ketiga setelah loading selesai
+                        setTimeout(() => {
+                            window.location.href = "ketiga.html";
+                        }, 500);
+                    }
+                }, 50);
+            }
+        });
+        
+        // Fungsi untuk efek suara klik (opsional)
+        function playClickSound() {
+            // Buat audio context untuk suara klik sederhana
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.value = 800 + Math.random() * 200;
+                oscillator.type = 'sine';
+                
+                gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
+                
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.1);
+            } catch (e) {
+                // Jika audio context tidak support, skip saja
+                console.log("Audio context tidak didukung");
+            }
+        }
+        
+        // Kontrol musik
+        let isPlaying = false;
+        
+        playBtn.addEventListener('click', function() {
+            if (isPlaying) {
+                bgMusic.pause();
+                this.innerHTML = '▶️';
+                isPlaying = false;
+            } else {
+                bgMusic.play().catch(e => {
+                    console.log("Autoplay diblokir, perlu interaksi pengguna");
+                    alert("Klik tombol play untuk memulai musik");
+                });
+                this.innerHTML = '⏸️';
+                isPlaying = true;
+            }
+        });
+        
+        // Coba putar musik otomatis (mungkin diblokir browser)
+        setTimeout(() => {
+            bgMusic.play().then(() => {
+                isPlaying = true;
+                playBtn.innerHTML = '⏸️';
+            }).catch(() => {
+                console.log("Musik tidak bisa diputar otomatis");
+            });
+        }, 1000);
+
+        // UBAH BACKGROUND MENJADI BIRU SOFT - TAMBAHKAN DI AKHIR SCRIPT
+document.addEventListener('DOMContentLoaded', function() {
+    // Ubah background body
+    document.body.style.background = 'linear-gradient(135deg, #e6f2ff 0%, #cce0ff 100%)';
+    
+    // Pastikan canvas transparan
+    const canvas = document.getElementById('c');
+    if (canvas) {
+        canvas.style.backgroundColor = 'transparent';
+    }
+    
+    // Perbarui fungsi anim untuk background transparan
+    const originalAnim = anim;
+    window.anim = function() {
+        window.requestAnimationFrame(anim);
+        
+        // Clear canvas dengan transparan
+        ctx.clearRect(0, 0, w, h);
+        
+        // Atau dengan warna putih transparan jika perlu
+        // ctx.fillStyle = "rgba(255, 255, 255, 0.1)";
+        // ctx.fillRect(0, 0, w, h);
+        
+        ctx.translate(hw, hh);
+
+        var done = true;
+        for (var l = 0; l < letters.length; ++l) {
+            letters[l].step();
+            if (letters[l].phase !== "done") done = false;
+        }
+
+        ctx.translate(-hw, -hh);
+
+        if (done) for (var l = 0; l < letters.length; ++l) letters[l].reset();
+    };
+});
+    </script>
+</body>
+</html>
